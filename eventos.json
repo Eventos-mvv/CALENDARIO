@@ -304,32 +304,6 @@
    "fim": "2027-11-14",
    "masc": false,
    "inscricao": ""
-  },
-  {
-   "id": "formatura",
-   "sigla": "FORMATURA",
-   "nome": {
-    "en": "Rhema Schools Graduation – Headquarters",
-    "fr": "Remise des diplômes des écoles Rhema – Siège",
-    "de": "Abschlussfeier der Rhema-Schulen – Hauptsitz",
-    "it": "Cerimonia di diploma delle Scuole Rhema – Sede",
-    "ja": "レーマ・スクール卒業式（本部）",
-    "pt": "Formatura das Escolas Rhema Sede",
-    "es": "Graduación de las Escuelas Rhema – Sede"
-   },
-   "local": {
-    "en": "Verbo da Vida Church (Headquarters), Campina Grande (PB)",
-    "fr": "Église Verbo da Vida (siège), Campina Grande (PB)",
-    "de": "Gemeinde Verbo da Vida (Hauptsitz), Campina Grande (PB)",
-    "it": "Chiesa Verbo da Vida (sede), Campina Grande (PB)",
-    "ja": "ヴェルボ・ダ・ヴィダ教会 本部（カンピナ・グランデ、PB州）",
-    "pt": "Igreja Verbo da Vida Sede, Campina Grande (PB)",
-    "es": "Iglesia Verbo da Vida Sede, Campina Grande (PB)"
-   },
-   "ini": "2027-12-04",
-   "fim": "2027-12-04",
-   "masc": false,
-   "inscricao": null
   }
  ]
 }
