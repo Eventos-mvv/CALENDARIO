@@ -25,7 +25,16 @@
    "ini": "2027-03-17",
    "fim": "2027-03-20",
    "masc": false,
-   "inscricao": ""
+   "inscricao": "",
+   "publico": {
+    "pt": "Para pastores, diretorias e ministros convidados. Filhos a partir de 13 anos se inscrevem na Conferência Legado, que acontece nos mesmos dias.",
+    "en": "For pastors, church boards and invited ministers. Children aged 13 and up register for the Legado Conference, held on the same days.",
+    "es": "Para pastores, directivas y ministros invitados. Los hijos a partir de 13 años se inscriben en la Conferencia Legado, en los mismos días.",
+    "fr": "Pour les pasteurs, les conseils et les ministres invités. Les enfants dès 13 ans s’inscrivent à la Conférence Legado, aux mêmes dates.",
+    "de": "Für Pastoren, Vorstände und eingeladene Geistliche. Kinder ab 13 Jahren melden sich zur Legado-Konferenz an, die an denselben Tagen stattfindet.",
+    "it": "Per pastori, consigli direttivi e ministri invitati. I figli dai 13 anni si iscrivono alla Conferenza Legado, negli stessi giorni.",
+    "ja": "牧師・役員・招待ミニスター向けです。13歳以上の子どもは同じ日程のレガド・カンファレンスに申し込みます。"
+   }
   },
   {
    "id": "legado",
@@ -51,7 +60,16 @@
    "ini": "2027-03-17",
    "fim": "2027-03-20",
    "masc": false,
-   "inscricao": ""
+   "inscricao": "",
+   "publico": {
+    "pt": "Para filhos de pastores e de diretorias, a partir de 13 anos. Acontece junto com a RPD, mas a inscrição é separada.",
+    "en": "For children of pastors and church boards, aged 13 and up. Held alongside the RPD, with separate registration.",
+    "es": "Para hijos de pastores y directivas, a partir de 13 años. Se realiza junto con la RPD, con inscripción aparte.",
+    "fr": "Pour les enfants des pasteurs et des conseils, à partir de 13 ans. A lieu en même temps que la RPD, avec inscription séparée.",
+    "de": "Für Kinder von Pastoren und Vorständen ab 13 Jahren. Zeitgleich mit der RPD, mit eigener Anmeldung.",
+    "it": "Per i figli di pastori e consigli direttivi, dai 13 anni in su. In contemporanea con la RPD, con iscrizione separata.",
+    "ja": "牧師・役員の子ども（13歳以上）が対象です。RPDと同時開催で、申込は別です。"
+   }
   },
   {
    "id": "cm-co-norte",
@@ -77,7 +95,27 @@
    "ini": "2027-05-13",
    "fim": "2027-05-16",
    "masc": false,
-   "inscricao": "https://www.tiketo.com.br/evento/6430"
+   "inscricao": "https://www.tiketo.com.br/evento/6430",
+   "valores": {
+    "lotes": [
+     [
+      320,
+      "2026-12-15",
+      "2027-01-29"
+     ],
+     [
+      370,
+      "2027-01-30",
+      "2027-03-26"
+     ],
+     [
+      420,
+      "2027-03-27",
+      "2027-05-13"
+     ]
+    ],
+    "infantil": 170
+   }
   },
   {
    "id": "cmeuro",

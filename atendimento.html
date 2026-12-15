@@ -48,6 +48,7 @@ header small::before{content:'';display:inline-block;width:7px;height:7px;border
 .ev .linha{color:var(--muted);font-size:13.5px}
 .ev .falta{display:inline-block;margin-top:6px;background:var(--vinho-claro);color:var(--vinho);font-weight:700;font-size:13px;padding:3px 9px;border-radius:99px}
 .ev .obs{font-size:13.5px;color:var(--muted);margin-top:6px}
+.lotes li.atual b{color:var(--vinho)}
 .agenda{margin:6px 0 0;padding:0;list-style:none}
 .agenda li{padding:7px 0;border-top:1px solid var(--borda)}
 .agenda li:first-child{border-top:0}
@@ -132,7 +133,7 @@ pt:{title:'Coordenação de Eventos',close:'Fechar',send:'Enviar',hello:'Olá, g
  regWhich:'Sobre qual evento?',otherEvent:'Outro evento',regWhat:'Sobre a inscrição, o que você precisa?',regOpts:['Valores e lotes','Confirmar meu pagamento','Tem desconto?','Outra dúvida'],prices:'Os valores e lotes de cada evento estão no Portal Verbo da Vida:',seePrices:'Ver valores ↗',regLink:s=>`As inscrições da ${s} já estão abertas:`,
  noDiscount:'Nas inscrições não trabalhamos com desconto, tá? Mas os lotes mudam de valor com o tempo, então quanto antes, melhor. 😉',seeLots:'Ver lotes atuais ↗',payAsk:'Certo! Me conta como foi o pagamento (Pix, cartão…), em que dia e em nome de quem está a inscrição.',regAsk:'Me conta sua dúvida sobre a inscrição.',
  refundAsk:'Sua compra foi feita há até 7 dias?',yesOnly:'Sim',noLonger:'Não, faz mais tempo',refundYes:'Então o reembolso é feito direto pela Tiketo, a plataforma das inscrições. É só chamar o suporte deles:',refundNo:'O reembolso pela Tiketo é liberado só até 7 dias após a compra. Se você não vai poder ir, dá para <b>transferir sua inscrição para outra pessoa</b>: a troca de titularidade é feita pelo suporte da Tiketo.',tiketo:'Suporte Tiketo no WhatsApp ↗',
- caravanAsk:'Me conta sobre sua caravana: igreja, cidade e mais ou menos quantas pessoas.',otherAsk:'Me conta em poucas palavras o que você precisa.',ended:'Atendimento finalizado',restart:'começar de novo'},
+ caravanAsk:'Me conta sobre sua caravana: igreja, cidade e mais ou menos quantas pessoas.',otherAsk:'Me conta em poucas palavras o que você precisa.',ended:'Atendimento finalizado',restart:'começar de novo',lot:n=>`${n}º lote`,until:d=>`até ${d}`,lotNow:'lote atual',kids:'Departamento infantil (4 meses a 11 anos)',lotRule:'Cada lote vale até a data ou enquanto houver vagas nele.',pricesOf:s=>`Valores da ${s}:`},
 en:{title:'Events Team',close:'Close',send:'Send',hello:'Hello, grace and peace! 🙏',intro:"This is the Events team of Ministério Verbo da Vida. I'll help you quickly. What's your name?",privacy:'Your name and message are used only so the team can help you.',namePh:'Your name',nice:n=>`Nice to meet you, ${n}! How can I help?`,
  about:s=>`About ${s}`,optDates:'Event dates and venues',optReg:'Registration and payment',optRefund:'Refund or transfer',optCaravan:'Group trips (caravans)',optOther:'Something else',
  whichEvent:'Which event?',seeAll:'See all',allIntro:'These are the 2027 events:',tbd:'Venue to be confirmed',left:n=>n===1?'1 day to go':`${n} days to go`,now:'Happening now',past:'This event has already taken place.',
@@ -143,7 +144,7 @@ en:{title:'Events Team',close:'Close',send:'Send',hello:'Hello, grace and peace!
  regWhich:'Which event?',otherEvent:'Another event',regWhat:'What do you need about registration?',regOpts:['Prices','Confirm my payment','Any discount?','Another question'],prices:'Prices for each event are on the Verbo da Vida website:',seePrices:'See prices ↗',regLink:s=>`Registration for ${s} is open:`,
  noDiscount:"We don't offer discounts on registration, but prices go up over time, so the sooner the better. 😉",seeLots:'See current prices ↗',payAsk:'Sure! Tell me how you paid (Pix, card…), on which day and in whose name the registration is.',regAsk:'Tell me your question about registration.',
  refundAsk:'Did you buy it within the last 7 days?',yesOnly:'Yes',noLonger:'No, it was longer ago',refundYes:'Then the refund is handled by Tiketo, the registration platform. Just contact their support:',refundNo:"Tiketo only allows refunds up to 7 days after purchase. If you can't attend, you can <b>transfer your registration to someone else</b> through Tiketo support.",tiketo:'Tiketo support on WhatsApp ↗',
- caravanAsk:'Tell me about your group: church, city and roughly how many people.',otherAsk:'Tell me briefly what you need.',ended:'Conversation ended',restart:'start again'},
+ caravanAsk:'Tell me about your group: church, city and roughly how many people.',otherAsk:'Tell me briefly what you need.',ended:'Conversation ended',restart:'start again',lot:n=>`Tier ${n}`,until:d=>`until ${d}`,lotNow:'current tier',kids:'Kids department (4 months to 11 years)',lotRule:'Each tier lasts until its date or while spots last.',pricesOf:s=>`Prices for ${s}:`},
 es:{title:'Coordinación de Eventos',close:'Cerrar',send:'Enviar',hello:'¡Hola, gracia y paz! 🙏',intro:'Somos la coordinación de Eventos del Ministerio Verbo da Vida. Te ayudo enseguida. ¿Cómo te llamas?',privacy:'Tu nombre y tu mensaje se usan solo para que la coordinación te atienda.',namePh:'Tu nombre',nice:n=>`¡Mucho gusto, ${n}! ¿En qué te puedo ayudar?`,
  about:(s,m)=>`Sobre ${m?'el':'la'} ${s}`,optDates:'Fechas y lugares de los eventos',optReg:'Inscripción y pago',optRefund:'Reembolso o cambio de titular',optCaravan:'Caravanas',optOther:'Otro asunto',
  whichEvent:'¿Qué evento?',seeAll:'Ver todos',allIntro:'Estos son los eventos de 2027:',tbd:'Lugar por confirmar',left:n=>n===1?'Falta 1 día':`Faltan ${n} días`,now:'En curso',past:'Este evento ya se realizó.',
@@ -154,7 +155,7 @@ es:{title:'Coordinación de Eventos',close:'Cerrar',send:'Enviar',hello:'¡Hola,
  regWhich:'¿Sobre qué evento?',otherEvent:'Otro evento',regWhat:'Sobre la inscripción, ¿qué necesitas?',regOpts:['Valores','Confirmar mi pago','¿Hay descuento?','Otra duda'],prices:'Los valores de cada evento están en el Portal Verbo da Vida:',seePrices:'Ver valores ↗',regLink:s=>`Las inscripciones para ${s} ya están abiertas:`,
  noDiscount:'No trabajamos con descuentos en las inscripciones, pero los valores suben con el tiempo: cuanto antes, mejor. 😉',seeLots:'Ver valores actuales ↗',payAsk:'¡Claro! Cuéntame cómo pagaste (Pix, tarjeta…), qué día y a nombre de quién está la inscripción.',regAsk:'Cuéntame tu duda sobre la inscripción.',
  refundAsk:'¿Compraste hace 7 días o menos?',yesOnly:'Sí',noLonger:'No, hace más tiempo',refundYes:'Entonces el reembolso lo hace directamente Tiketo, la plataforma de inscripciones. Contacta a su soporte:',refundNo:'Tiketo solo permite reembolsos hasta 7 días después de la compra. Si no puedes ir, puedes <b>transferir tu inscripción a otra persona</b> a través del soporte de Tiketo.',tiketo:'Soporte Tiketo por WhatsApp ↗',
- caravanAsk:'Cuéntame sobre tu caravana: iglesia, ciudad y más o menos cuántas personas.',otherAsk:'Cuéntame en pocas palabras qué necesitas.',ended:'Atención finalizada',restart:'empezar de nuevo'},
+ caravanAsk:'Cuéntame sobre tu caravana: iglesia, ciudad y más o menos cuántas personas.',otherAsk:'Cuéntame en pocas palabras qué necesitas.',ended:'Atención finalizada',restart:'empezar de nuevo',lot:n=>`${n}.º lote`,until:d=>`hasta el ${d}`,lotNow:'lote actual',kids:'Departamento infantil (4 meses a 11 años)',lotRule:'Cada lote vale hasta la fecha o mientras haya cupos.',pricesOf:s=>`Valores de ${s}:`},
 fr:{title:'Coordination des événements',close:'Fermer',send:'Envoyer',hello:'Bonjour, grâce et paix ! 🙏',intro:'Ici la coordination des événements du Ministério Verbo da Vida. Je vous aide rapidement. Comment vous appelez-vous ?',privacy:'Votre prénom et votre message servent uniquement à la coordination pour vous répondre.',namePh:'Votre prénom',nice:n=>`Enchanté, ${n} ! Comment puis-je vous aider ?`,
  about:s=>`À propos de ${s}`,optDates:'Dates et lieux des événements',optReg:'Inscription et paiement',optRefund:'Remboursement ou changement de titulaire',optCaravan:'Groupes (caravanes)',optOther:'Autre sujet',
  whichEvent:'Quel événement ?',seeAll:'Tout voir',allIntro:'Voici les événements de 2027 :',tbd:'Lieu à confirmer',left:n=>n===1?'Plus que 1 jour':`Plus que ${n} jours`,now:'En cours',past:'Cet événement a déjà eu lieu.',
@@ -165,7 +166,7 @@ fr:{title:'Coordination des événements',close:'Fermer',send:'Envoyer',hello:'B
  regWhich:'Quel événement ?',otherEvent:'Un autre événement',regWhat:"De quoi avez-vous besoin pour l'inscription ?",regOpts:['Tarifs','Confirmer mon paiement','Y a-t-il une réduction ?','Autre question'],prices:'Les tarifs de chaque événement sont sur le portail Verbo da Vida :',seePrices:'Voir les tarifs ↗',regLink:s=>`Les inscriptions pour ${s} sont ouvertes :`,
  noDiscount:"Nous ne faisons pas de réduction sur les inscriptions, mais les tarifs augmentent avec le temps : le plus tôt est le mieux. 😉",seeLots:'Voir les tarifs actuels ↗',payAsk:"Bien sûr ! Dites-moi comment vous avez payé (Pix, carte…), quel jour et au nom de qui est l'inscription.",regAsk:"Dites-moi votre question sur l'inscription.",
  refundAsk:'Avez-vous acheté il y a 7 jours ou moins ?',yesOnly:'Oui',noLonger:'Non, il y a plus longtemps',refundYes:"Le remboursement est alors fait directement par Tiketo, la plateforme d'inscription. Contactez leur support :",refundNo:"Tiketo ne rembourse que jusqu'à 7 jours après l'achat. Si vous ne pouvez pas venir, vous pouvez <b>transférer votre inscription à une autre personne</b> via le support Tiketo.",tiketo:'Support Tiketo sur WhatsApp ↗',
- caravanAsk:'Parlez-moi de votre groupe : église, ville et nombre approximatif de personnes.',otherAsk:'Dites-moi en quelques mots ce dont vous avez besoin.',ended:'Conversation terminée',restart:'recommencer'},
+ caravanAsk:'Parlez-moi de votre groupe : église, ville et nombre approximatif de personnes.',otherAsk:'Dites-moi en quelques mots ce dont vous avez besoin.',ended:'Conversation terminée',restart:'recommencer',lot:n=>`Tarif ${n}`,until:d=>`jusqu’au ${d}`,lotNow:'tarif actuel',kids:'Espace enfants (4 mois à 11 ans)',lotRule:'Chaque tarif est valable jusqu’à sa date ou dans la limite des places.',pricesOf:s=>`Tarifs ${s} :`},
 de:{title:'Veranstaltungsteam',close:'Schließen',send:'Senden',hello:'Hallo, Gnade und Frieden! 🙏',intro:'Hier ist das Veranstaltungsteam des Ministério Verbo da Vida. Ich helfe dir schnell weiter. Wie heißt du?',privacy:'Dein Name und deine Nachricht werden nur genutzt, damit das Team dir helfen kann.',namePh:'Dein Name',nice:n=>`Schön, dich kennenzulernen, ${n}! Wie kann ich helfen?`,
  about:s=>`Zur ${s}`,optDates:'Termine und Orte der Veranstaltungen',optReg:'Anmeldung und Zahlung',optRefund:'Erstattung oder Übertragung',optCaravan:'Gruppenreisen',optOther:'Anderes Anliegen',
  whichEvent:'Welche Veranstaltung?',seeAll:'Alle anzeigen',allIntro:'Das sind die Veranstaltungen 2027:',tbd:'Ort wird noch bekannt gegeben',left:n=>n===1?'Noch 1 Tag':`Noch ${n} Tage`,now:'Findet gerade statt',past:'Diese Veranstaltung hat bereits stattgefunden.',
@@ -176,7 +177,7 @@ de:{title:'Veranstaltungsteam',close:'Schließen',send:'Senden',hello:'Hallo, Gn
  regWhich:'Zu welcher Veranstaltung?',otherEvent:'Eine andere Veranstaltung',regWhat:'Was brauchst du zur Anmeldung?',regOpts:['Preise','Zahlung bestätigen','Gibt es Rabatt?','Andere Frage'],prices:'Die Preise jeder Veranstaltung stehen auf der Website von Verbo da Vida:',seePrices:'Preise ansehen ↗',regLink:s=>`Die Anmeldung zur ${s} ist geöffnet:`,
  noDiscount:'Rabatte gibt es bei der Anmeldung nicht, aber die Preise steigen mit der Zeit: je früher, desto besser. 😉',seeLots:'Aktuelle Preise ansehen ↗',payAsk:'Klar! Schreib mir, wie du bezahlt hast (Pix, Karte…), an welchem Tag und auf wessen Namen die Anmeldung läuft.',regAsk:'Schreib mir deine Frage zur Anmeldung.',
  refundAsk:'Hast du vor höchstens 7 Tagen gekauft?',yesOnly:'Ja',noLonger:'Nein, schon länger',refundYes:'Dann erstattet Tiketo, die Anmeldeplattform, direkt. Melde dich einfach beim Support:',refundNo:'Tiketo erstattet nur bis 7 Tage nach dem Kauf. Wenn du nicht kommen kannst, kannst du <b>deine Anmeldung auf eine andere Person übertragen</b>, über den Tiketo-Support.',tiketo:'Tiketo-Support auf WhatsApp ↗',
- caravanAsk:'Erzähl mir von deiner Gruppe: Gemeinde, Stadt und ungefähr wie viele Personen.',otherAsk:'Schreib mir kurz, was du brauchst.',ended:'Gespräch beendet',restart:'neu beginnen'},
+ caravanAsk:'Erzähl mir von deiner Gruppe: Gemeinde, Stadt und ungefähr wie viele Personen.',otherAsk:'Schreib mir kurz, was du brauchst.',ended:'Gespräch beendet',restart:'neu beginnen',lot:n=>`${n}. Preisstufe`,until:d=>`bis ${d}`,lotNow:'aktuelle Stufe',kids:'Kinderbereich (4 Monate bis 11 Jahre)',lotRule:'Jede Stufe gilt bis zum Datum oder solange Plätze frei sind.',pricesOf:s=>`Preise ${s}:`},
 it:{title:'Coordinamento eventi',close:'Chiudi',send:'Invia',hello:'Ciao, grazia e pace! 🙏',intro:'Qui è il coordinamento eventi del Ministério Verbo da Vida. Ti aiuto subito. Come ti chiami?',privacy:'Il tuo nome e il tuo messaggio servono solo al coordinamento per risponderti.',namePh:'Il tuo nome',nice:n=>`Piacere, ${n}! Come posso aiutarti?`,
  about:s=>`Informazioni su ${s}`,optDates:'Date e luoghi degli eventi',optReg:'Iscrizione e pagamento',optRefund:'Rimborso o cambio intestatario',optCaravan:'Gruppi (carovane)',optOther:'Altro',
  whichEvent:'Quale evento?',seeAll:'Vedi tutti',allIntro:'Questi sono gli eventi del 2027:',tbd:'Luogo da confermare',left:n=>n===1?'Manca 1 giorno':`Mancano ${n} giorni`,now:'In corso',past:'Questo evento si è già svolto.',
@@ -187,7 +188,7 @@ it:{title:'Coordinamento eventi',close:'Chiudi',send:'Invia',hello:'Ciao, grazia
  regWhich:'Quale evento?',otherEvent:'Un altro evento',regWhat:"Per l'iscrizione, di cosa hai bisogno?",regOpts:['Prezzi','Confermare il pagamento','Ci sono sconti?','Altra domanda'],prices:'I prezzi di ogni evento sono sul portale Verbo da Vida:',seePrices:'Vedi i prezzi ↗',regLink:s=>`Le iscrizioni a ${s} sono aperte:`,
  noDiscount:'Non facciamo sconti sulle iscrizioni, ma i prezzi salgono col tempo: prima è meglio. 😉',seeLots:'Vedi i prezzi attuali ↗',payAsk:"Certo! Dimmi come hai pagato (Pix, carta…), in che giorno e a nome di chi è l'iscrizione.",regAsk:"Dimmi la tua domanda sull'iscrizione.",
  refundAsk:"Hai acquistato da 7 giorni o meno?",yesOnly:'Sì',noLonger:'No, da più tempo',refundYes:"Allora il rimborso lo fa direttamente Tiketo, la piattaforma delle iscrizioni. Contatta il loro supporto:",refundNo:"Tiketo rimborsa solo fino a 7 giorni dopo l'acquisto. Se non puoi venire, puoi <b>trasferire l'iscrizione a un'altra persona</b> tramite il supporto Tiketo.",tiketo:'Supporto Tiketo su WhatsApp ↗',
- caravanAsk:'Raccontami del tuo gruppo: chiesa, città e più o meno quante persone.',otherAsk:'Dimmi in poche parole di cosa hai bisogno.',ended:'Conversazione terminata',restart:'ricomincia'},
+ caravanAsk:'Raccontami del tuo gruppo: chiesa, città e più o meno quante persone.',otherAsk:'Dimmi in poche parole di cosa hai bisogno.',ended:'Conversazione terminata',restart:'ricomincia',lot:n=>`${n}° lotto`,until:d=>`fino al ${d}`,lotNow:'lotto attuale',kids:'Area bambini (da 4 mesi a 11 anni)',lotRule:'Ogni lotto vale fino alla data o fino a esaurimento posti.',pricesOf:s=>`Prezzi ${s}:`},
 ja:{title:'イベント運営チーム',close:'閉じる',send:'送信',hello:'こんにちは、恵みと平安がありますように！🙏',intro:'ヴェルボ・ダ・ヴィダ・ミニストリーのイベント運営チームです。すぐにお手伝いします。お名前を教えてください。',privacy:'お名前とメッセージは、運営チームが対応するためだけに使用します。',namePh:'お名前',nice:n=>`${n}さん、よろしくお願いします！どのようなご用件ですか？`,
  about:s=>`${s}について`,optDates:'イベントの日程と会場',optReg:'申込と支払い',optRefund:'返金・名義変更',optCaravan:'団体参加',optOther:'その他',
  whichEvent:'どのイベントですか？',seeAll:'すべて表示',allIntro:'2027年のイベントはこちらです：',tbd:'会場未定',left:n=>`あと${n}日`,now:'開催中',past:'このイベントはすでに終了しました。',
@@ -198,7 +199,7 @@ ja:{title:'イベント運営チーム',close:'閉じる',send:'送信',hello:'�
  regWhich:'どのイベントですか？',otherEvent:'その他のイベント',regWhat:'申込について、どのようなご用件ですか？',regOpts:['料金','支払いの確認','割引はありますか？','その他の質問'],prices:'各イベントの料金はヴェルボ・ダ・ヴィダ公式サイトをご覧ください：',seePrices:'料金を見る ↗',regLink:s=>`${s}の申込受付中です：`,
  noDiscount:'申込の割引は行っていませんが、料金は時期によって上がりますので、お早めのお申し込みがおすすめです。😉',seeLots:'現在の料金を見る ↗',payAsk:'承知しました！お支払い方法（Pix、カードなど）、お支払い日、申込者のお名前を教えてください。',regAsk:'申込についてのご質問をどうぞ。',
  refundAsk:'ご購入から7日以内ですか？',yesOnly:'はい',noLonger:'いいえ、それ以上前です',refundYes:'返金は申込プラットフォームのTiketoが直接対応します。サポートにご連絡ください：',refundNo:'Tiketoの返金は購入後7日以内に限られます。参加できない場合は、Tiketoのサポートで<b>申込を別の方に譲渡</b>できます。',tiketo:'TiketoサポートにWhatsAppで連絡 ↗',
- caravanAsk:'団体について教えてください：教会名、都市、おおよその人数。',otherAsk:'ご用件を簡単に教えてください。',ended:'対応を終了しました',restart:'最初からやり直す'}
+ caravanAsk:'団体について教えてください：教会名、都市、おおよその人数。',otherAsk:'ご用件を簡単に教えてください。',ended:'対応を終了しました',restart:'最初からやり直す',lot:n=>`第${n}期`,until:d=>`${d}まで`,lotNow:'現在の料金',kids:'子ども部門（生後4か月〜11歳）',lotRule:'各期は期限まで、または定員に達するまで有効です。',pricesOf:s=>`${s}の料金：`}
 };
 const L = T[LANG];
 document.getElementById('titulo').textContent = L.title;
@@ -237,6 +238,15 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const semana = e => cap(fmtSem.format(dt(e.ini))) + (e.ini === e.fim ? '' : ' – ' + fmtSem.format(dt(e.fim)));
 const proximos = () => EVENTOS.filter(e => e.fim >= hojeISO());
 
+const brl = v => new Intl.NumberFormat(LOCALE[LANG], {style:'currency', currency:'BRL'}).format(v);
+const loteAtual = e => e.valores && e.valores.lotes ? e.valores.lotes.findIndex(l => hojeISO() <= l[2]) : -1;
+function tabelaValores(e){
+  const v = e.valores; if(!v || !v.lotes) return '';
+  const at = loteAtual(e);
+  const lis = v.lotes.map((l, i) => `<li${i === at ? ' class="atual"' : ''}><b>${esc(L.lot(i + 1))}: ${esc(brl(l[0]))}</b><span>${esc(L.until(fmtDia.format(dt(l[2]))))}${i === at ? ' · ' + esc(L.lotNow) : ''}</span></li>`).join('');
+  const kids = v.infantil ? `<li><b>${esc(L.kids)}: ${esc(brl(v.infantil))}</b></li>` : '';
+  return `${esc(L.pricesOf(e.sigla))}<ul class="agenda lotes">${lis}${kids}</ul><div class="obs">${esc(L.lotRule)}</div>`;
+}
 function cartao(e){
   const hoje = hojeISO();
   const dias = Math.round((dt(e.ini) - dt(hoje)) / 864e5);
@@ -249,7 +259,7 @@ function cartao(e){
   ].join('');
   return `<div class="ev"><div class="sigla">${esc(e.sigla)}</div><div class="nome">${esc(nomeEv(e))}</div>
     <div class="data">${esc(periodo(e))}</div><div class="linha">${esc(semana(e))}</div>
-    <div class="linha">📍 ${esc(localEv(e) || L.tbd)}</div>${quando}${insc}<div class="links">${botoesLink}</div></div>`;
+    <div class="linha">📍 ${esc(localEv(e) || L.tbd)}</div>${e.publico ? `<div class="obs">${esc(e.publico[LANG] || e.publico.pt)}</div>` : ''}${quando}${insc}${loteAtual(e) >= 0 && e.inscricao ? `<div class="obs">${esc(L.lot(loteAtual(e) + 1))}: <b>${esc(brl(e.valores.lotes[loteAtual(e)][0]))}</b> · ${esc(L.until(fmtDia.format(dt(e.valores.lotes[loteAtual(e)][2]))))}</div>` : ''}<div class="links">${botoesLink}</div></div>`;
 }
 
 /* ---------- demonstração automática (#auto, só em português) ---------- */
@@ -414,6 +424,7 @@ async function iniciar(){
     await bot(esc(L.regWhat));
     const b = await botoes(L.regOpts);
     if(b === 0){
+      if(e && e.valores) await bot(tabelaValores(e), 900);
       if(e && e.inscricao) await bot(`${esc(L.regLink(e.sigla))}<br><a class="link-btn forte" href="${esc(e.inscricao)}" target="_blank" rel="noopener">${esc(L.regBtn)}</a>`);
       else if(e && e.inscricao === null) await bot(esc(L.noReg));
       else await bot(`${esc(L.prices)}<br><a class="link-btn" href="${PORTAL}" target="_blank" rel="noopener">${esc(L.seePrices)}</a>`);
