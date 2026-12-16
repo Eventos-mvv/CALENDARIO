@@ -29,6 +29,9 @@ jobs:
           import os, json, urllib.request, urllib.parse
           u = os.environ['CENTRAL_URL'] + '?' + urllib.parse.urlencode({'acao': 'gifs', 'chave': os.environ['CENTRAL_CHAVE']})
           j = json.loads(urllib.request.urlopen(u, timeout=120).read().decode())
+          if not j.get('ok'):
+              raise SystemExit('A Central recusou: ' + str(j.get('erro')) + ' (confira os segredos CENTRAL_URL e CENTRAL_CHAVE e se a Central foi publicada em nova versão)')
+          print('Central respondeu:', len(j['gifs']), 'GIFs de assento cadastrados')
           falta = [g for g in j.get('gifs', []) if not os.path.exists('email/assentos/' + g)]
           print('faltando:', falta)
           open(os.environ['GITHUB_OUTPUT'], 'a').write('falta=' + ('sim' if falta else 'nao') + '\n')
