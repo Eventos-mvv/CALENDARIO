@@ -266,6 +266,32 @@
    "inscricao": ""
   },
   {
+   "id": "guardioes",
+   "sigla": "GUARDIÕES",
+   "nome": {
+    "pt": "Guardiões",
+    "en": "Guardians",
+    "es": "Guardianes",
+    "fr": "Gardiens",
+    "de": "Wächter",
+    "it": "Guardiani",
+    "ja": "ガーディアンズ"
+   },
+   "local": {
+    "en": "Verbo da Vida Church (Headquarters), Campina Grande (PB)",
+    "fr": "Église Verbo da Vida (siège), Campina Grande (PB)",
+    "de": "Gemeinde Verbo da Vida (Hauptsitz), Campina Grande (PB)",
+    "it": "Chiesa Verbo da Vida (sede), Campina Grande (PB)",
+    "ja": "ヴェルボ・ダ・ヴィダ教会 本部（カンピナ・グランデ、PB州）",
+    "pt": "Igreja Verbo da Vida Sede, Campina Grande (PB)",
+    "es": "Iglesia Verbo da Vida Sede, Campina Grande (PB)"
+   },
+   "ini": "2027-10-01",
+   "fim": "2027-10-03",
+   "masc": true,
+   "inscricao": ""
+  },
+  {
    "id": "chm",
    "sigla": "CH",
    "nome": {
