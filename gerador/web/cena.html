@@ -10,7 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const W = 1120, H = 680;
 const dados = await (await fetch('seats.json')).json();
 // mesma orientação do mapa do Tiketo: quem olha para o palco vê o setor C à esquerda e o D à direita
-dados.seats.forEach(s => { s.x = 1280 - s.x; s.r = -s.r; });
+// mapa do Tiketo visto de cima: olhando para o palco, o setor C fica à direita e o D à esquerda
 const bebas = new FontFace('Bebas', 'url(BebasNeue.ttf)'); await bebas.load(); document.fonts.add(bebas);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -59,18 +59,18 @@ for (const [x, z] of []) {
 }
 // stage: low, dark grey carpet, with steps and speakers on the floor in front
 const stageMat = new THREE.MeshStandardMaterial({ color: C('#3d4146'), roughness: .95 });
-const stage = new THREE.Mesh(new THREE.BoxGeometry(430, 18, 120), stageMat); stage.position.set(616, 9, 578); stage.castShadow = stage.receiveShadow = true; scene.add(stage);
-for (let k = 0; k < 3; k++) { const st = new THREE.Mesh(new THREE.BoxGeometry(40, 6 * (k + 1), 10), stageMat); st.position.set(840, 3 * (k + 1), 520 + k * 10); scene.add(st); }
+const stage = new THREE.Mesh(new THREE.BoxGeometry(430, 18, 120), stageMat); stage.position.set(664, 9, 578); stage.castShadow = stage.receiveShadow = true; scene.add(stage);
+for (let k = 0; k < 3; k++) { const st = new THREE.Mesh(new THREE.BoxGeometry(40, 6 * (k + 1), 10), stageMat); st.position.set(440 - 0, 3 * (k + 1), 520 + k * 10); scene.add(st); }
 const spkMat = new THREE.MeshStandardMaterial({ color: C('#111214'), roughness: .6 });
-for (let x = 420; x <= 810; x += 26) { const sp = new THREE.Mesh(new THREE.BoxGeometry(18, 14, 14), spkMat); sp.position.set(x, 7, 508); sp.castShadow = true; scene.add(sp); }
+for (let x = 470; x <= 860; x += 26) { const sp = new THREE.Mesh(new THREE.BoxGeometry(18, 14, 14), spkMat); sp.position.set(x, 7, 508); sp.castShadow = true; scene.add(sp); }
 // acrylic pulpits
 const acr = new THREE.MeshStandardMaterial({ color: C('#dfe8ee'), transparent: true, opacity: .45, roughness: .1, metalness: .2 });
-for (const x of [580, 650]) { const p = new THREE.Mesh(new THREE.BoxGeometry(14, 2, 9), acr); p.position.set(x, 42, 560); scene.add(p);
+for (const x of [630, 700]) { const p = new THREE.Mesh(new THREE.BoxGeometry(14, 2, 9), acr); p.position.set(x, 42, 560); scene.add(p);
   const leg = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, 24, 8), new THREE.MeshStandardMaterial({ color: C('#c0c4c8'), metalness: .8, roughness: .3 })); leg.position.set(x, 30, 560); scene.add(leg); }
 // glass drum booth on the left of the stage
 const booth = new THREE.Mesh(new THREE.BoxGeometry(70, 50, 40), new THREE.MeshStandardMaterial({ color: C('#9fb3bf'), transparent: true, opacity: .35, roughness: .1 }));
-booth.position.set(760, 43, 605); scene.add(booth);
-const drum = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 10, 20), new THREE.MeshStandardMaterial({ color: C('#d8dadc'), metalness: .5 })); drum.position.set(760, 26, 605); scene.add(drum);
+booth.position.set(520, 43, 605); scene.add(booth);
+const drum = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 10, 20), new THREE.MeshStandardMaterial({ color: C('#d8dadc'), metalness: .5 })); drum.position.set(520, 26, 605); scene.add(drum);
 // telões com o cartaz oficial da CMCO
 const cartaz = new Image(); cartaz.src = 'cartaz.jpg'; await cartaz.decode();
 function telao(w, h) {
@@ -81,15 +81,15 @@ function telao(w, h) {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const led = new THREE.Mesh(new THREE.PlaneGeometry(330, 92), new THREE.MeshBasicMaterial({ map: telao(1320, 368) }));
-led.position.set(616, 95, 638); led.rotation.y = Math.PI; scene.add(led);
-for (const x of [240, 980]) { const t = new THREE.Mesh(new THREE.PlaneGeometry(128, 72), new THREE.MeshBasicMaterial({ map: telao(640, 360) })); t.position.set(x, 110, 638); t.rotation.y = Math.PI; scene.add(t);
+led.position.set(700, 95, 638); led.rotation.y = Math.PI; scene.add(led);
+for (const x of [300, 1040]) { const t = new THREE.Mesh(new THREE.PlaneGeometry(128, 72), new THREE.MeshBasicMaterial({ map: telao(640, 360) })); t.position.set(x, 110, 638); t.rotation.y = Math.PI; scene.add(t);
   const moldura = new THREE.Mesh(new THREE.BoxGeometry(132, 76, 2), blackMat); moldura.position.set(x, 110, 639.5); scene.add(moldura); }
 // glow of LED on the floor/stage
 const ledLight = new THREE.RectAreaLight ? null : null;
-const pl = new THREE.PointLight(C('#ffffff'), 0.4, 500, 1.2); pl.position.set(616, 110, 560); scene.add(pl);
+const pl = new THREE.PointLight(C('#ffffff'), 0.4, 500, 1.2); pl.position.set(664, 110, 560); scene.add(pl);
 // sound/comms desk
 const desk = new THREE.Mesh(new THREE.BoxGeometry(111, 16, 36), new THREE.MeshStandardMaterial({ color: C('#2a2d31'), roughness: .7 }));
-desk.position.set(569, 8, 194); desk.castShadow = desk.receiveShadow = true; scene.add(desk);
+desk.position.set(711, 8, 194); desk.castShadow = desk.receiveShadow = true; scene.add(desk);
 
 // lights
 scene.add(new THREE.HemisphereLight(C('#f4f8ff'), C('#5d6266'), 2.0));
@@ -97,7 +97,7 @@ const key = new THREE.DirectionalLight(C('#f6f9ff'), 1.6); key.position.set(500,
 key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -800, right: 800, top: 500, bottom: -500, near: 10, far: 2000 }); key.shadow.bias = -0.0008;
 scene.add(key, key.target);
-for (const x of [472, 760]) { const s = new THREE.SpotLight(C('#ffffff'), 3.0, 900, .45, .6, 1); s.position.set(x, 260, 380); s.target.position.set(616, 22, 520); scene.add(s, s.target); }
+for (const x of [520, 808]) { const s = new THREE.SpotLight(C('#ffffff'), 3.0, 900, .45, .6, 1); s.position.set(x, 260, 380); s.target.position.set(664, 22, 520); scene.add(s, s.target); }
 
 // ---------- chairs ----------
 function chairParts() {
@@ -255,7 +255,7 @@ function configurar(alvos) {
       const ponta = Math.abs(fila[0].x - s.x) < Math.abs(fila[fila.length - 1].x - s.x) ? fila[0] : fila[fila.length - 1];
       const lado = ponta === fila[0] ? -1 : 1;
       const fora = [ponta.x + lado * 14, ponta.y];
-      const pts = [[812, -110], [812, -30], [fora[0], -30], [fora[0], fora[1]], [s.x, s.y]];
+      const pts = [[468, -110], [468, -30], [fora[0], -30], [fora[0], fora[1]], [s.x, s.y]];
       const pontos = []; for (let k = 0; k < pts.length - 1; k++) { const [x1, z1] = pts[k], [x2, z2] = pts[k + 1]; const L2 = Math.hypot(x2 - x1, z2 - z1); for (let d = 0; d < L2; d += 7) pontos.push([x1 + (x2 - x1) * d / L2, z1 + (z2 - z1) * d / L2]); }
       const geo = new THREE.CircleGeometry(3, 16); geo.rotateX(-Math.PI / 2);
       const pin = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: C('#ff5a1a') }), pontos.length);
@@ -279,7 +279,7 @@ function caminho(alvos) {
     { p: [100, 620, -420], t: [660, 0, 280], fov: 40 },
     { p: [1150, 560, -380], t: [660, 0, 280], fov: 40 },
     { p: [cx - fx * (95 + 18 * (pts.length - 1)) + 45, 92 + 16 * (pts.length - 1), cz - fz * (95 + 18 * (pts.length - 1))], t: [cx, 14, cz + 6], fov: 38 },
-    { p: [p0.x - fx * 1.5, 30, p0.y - fz * 1.5], t: [616 * .65 + p0.x * .35, 70, 596], fov: 58 },
+    { p: [p0.x - fx * 1.5, 30, p0.y - fz * 1.5], t: [664 * .65 + p0.x * .35, 70, 596], fov: 58 },
   ];
   segs = [[0, 1, 2.0], [1, 2, 2.0], [2, 2, .9], [2, 3, 1.7], [3, 3, 1.9]];
 }
